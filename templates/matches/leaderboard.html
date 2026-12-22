@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block title %}Leaderboard{% endblock %}
+{% block content %}
+<div class="panel">
+  <h2>Leaderboard</h2>
+  {% if rows %}
+  <div class="tbl"><table>
+    <thead><tr><th>#</th><th>Player</th><th class="n">Played</th><th class="n">Won</th><th class="n">Win %</th><th class="n">Avg</th><th class="n">Legs</th><th class="n">High</th><th class="n">Best out</th><th class="n">180s</th></tr></thead>
+    <tbody>
+    {% for u in rows %}
+      <tr>
+        <td>{{ forloop.counter }}</td>
+        <td><a href="{% url 'player' u.username %}">{{ u.display }}</a></td>
+        <td class="n">{{ u.played }}</td>
+        <td class="n">{{ u.won }}</td>
+        <td class="n">{{ u.win_rate }}%</td>
+        <td class="n">{{ u.average|default:"–" }}</td>
+        <td class="n">{{ u.legs|default:0 }}</td>
+        <td class="n">{{ u.hi|default:0 }}</td>
+        <td class="n">{{ u.checkout|default:"–" }}</td>
+        <td class="n">{{ u.t180|default:0 }}</td>
+      </tr>
+    {% endfor %}
+    </tbody>
+  </table></div>
+  <p class="hint">Ranked by win rate, then 3-dart average. Only members are ranked; guest games still count for the members they played.</p>
+  {% else %}
+  <p class="muted">Nobody has played yet. <a href="{% url 'home' %}">Start a match.</a></p>
+  {% endif %}
+</div>
+{% endblock %}

@@ -1,0 +1,22 @@
+[Unit]
+Description=Darts Django site (gunicorn)
+After=network.target
+
+[Service]
+Type=simple
+User=darts
+Group=darts
+WorkingDirectory=/opt/darts/app
+EnvironmentFile=/etc/darts/darts.env
+ExecStart=/opt/darts/venv/bin/gunicorn config.wsgi:application --bind 127.0.0.1:8000 --workers 2 --access-logfile -
+Restart=on-failure
+RestartSec=3
+# Hardening: the app only needs to write its database.
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+ReadWritePaths=/opt/darts/data
+
+[Install]
+WantedBy=multi-user.target

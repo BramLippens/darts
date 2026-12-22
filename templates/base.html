@@ -1,0 +1,33 @@
+{% load static %}<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{% block title %}Darts{% endblock %} · Darts</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{% static 'css/site.css' %}">
+</head>
+<body {% block body_attrs %}{% endblock %}>
+<header class="top"><div class="in">
+  <a class="brand" href="{% url 'home' %}">Darts</a>
+  {% if user.is_authenticated %}
+  {% with p=request.path %}
+  <nav aria-label="Main">
+    <a href="{% url 'home' %}" {% if p == '/' %}aria-current="page"{% endif %}>Play</a>
+    <a href="{% url 'leaderboard' %}" {% if p == '/leaderboard/' %}aria-current="page"{% endif %}>Leaderboard</a>
+    <a href="{% url 'history' %}" {% if p == '/history/' %}aria-current="page"{% endif %}>History</a>
+    <a href="{% url 'player' user.username %}">{{ user.first_name|default:user.username }}</a>
+    {% if user.is_staff %}<a href="{% url 'invites' %}" {% if p == '/invites/' %}aria-current="page"{% endif %}>Invites</a>{% endif %}
+    <form method="post" action="{% url 'logout' %}">{% csrf_token %}<button>Log out</button></form>
+  </nav>
+  {% endwith %}
+  {% endif %}
+</div></header>
+<main class="{% block main_class %}page{% endblock %}">
+{% if messages %}<ul class="messages">{% for m in messages %}<li class="{{ m.tags }}">{{ m }}</li>{% endfor %}</ul>{% endif %}
+{% block content %}{% endblock %}
+</main>
+{% block scripts %}{% endblock %}
+</body>
+</html>

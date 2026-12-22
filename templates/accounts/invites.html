@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% block title %}Invites{% endblock %}
+{% block content %}
+<div class="stack">
+<div class="panel" style="max-width:520px">
+  <h2>Invite a colleague</h2>
+  <form method="post">{% csrf_token %}
+    {% include "_form.html" %}
+    <div class="row" style="margin-top:20px"><button class="pri">Create invite link</button></div>
+  </form>
+  <p class="hint">Each link works once and expires after 7 days. Send it however you like, e.g. by chat or email.</p>
+</div>
+
+<div class="panel">
+  <h2>Invites</h2>
+  {% if rows %}
+  <div class="tbl"><table>
+    <thead><tr><th>For</th><th>Status</th><th>Link</th><th>Created</th><th></th></tr></thead>
+    <tbody>
+    {% for invite, link in rows %}
+      <tr>
+        <td>{{ invite.note|default:"—" }}{% if invite.make_admin %} <span class="tag">admin</span>{% endif %}</td>
+        <td><span class="tag {{ invite.status }}">{{ invite.status }}</span>{% if invite.used_by %} by <a href="{% url 'player' invite.used_by.username %}">{{ invite.used_by.first_name|default:invite.used_by.username }}</a>{% endif %}</td>
+        <td style="min-width:260px">{% if invite.is_usable %}<div class="copy"><input value="{{ link }}" readonly aria-label="Invite link" onclick="this.select()"><button type="button" class="small" data-copy="{{ link }}">Copy</button></div>{% else %}<span class="muted">—</span>{% endif %}</td>
+        <td>{{ invite.created_at|date:"j M Y" }}</td>
+        <td>{% if invite.is_usable %}<form method="post" action="{% url 'revoke_invite' invite.pk %}">{% csrf_token %}<button class="small">Revoke</button></form>{% endif %}</td>
+      </tr>
+    {% endfor %}
+    </tbody>
+  </table></div>
+  {% else %}<p class="muted">No invites yet.</p>{% endif %}
+</div>
+<p class="hint">To remove a member or edit a match, use the <a href="{% url 'admin:index' %}">admin pages</a>.</p>
+</div>
+{% endblock %}
+{% block scripts %}
+<script>
+document.addEventListener('click',async e=>{
+  const b=e.target.closest('[data-copy]');if(!b)return;
+  try{await navigator.clipboard.writeText(b.dataset.copy);b.textContent='Copied'}catch(err){b.previousElementSibling.select();b.textContent='Press Ctrl+C'}
+  setTimeout(()=>b.textContent='Copy',2000);
+});
+</script>
+{% endblock %}

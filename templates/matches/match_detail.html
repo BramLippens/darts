@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block title %}Match{% endblock %}
+{% block content %}
+<div class="panel">
+  <h2>{{ match.winner.display_name }} won {{ match.score_line }}</h2>
+  <p class="muted">{{ match.start_score }} · {{ match.double_out|yesno:"double out,straight out" }} · first to {{ match.legs_to_win }} · {{ match.played_at|date:"l j F Y, H:i" }}{% if match.recorded_by %} · recorded by {{ match.recorded_by.first_name|default:match.recorded_by.username }}{% endif %}</p>
+  <div class="tbl"><table>
+    <thead><tr><th>Player</th><th class="n">Legs</th><th class="n">Avg</th><th class="n">Darts</th><th class="n">High</th><th class="n">Best out</th><th class="n">100+</th><th class="n">180s</th></tr></thead>
+    <tbody>
+    {% for p in match.players.all %}
+      <tr>
+        <td class="{% if p.is_winner %}win{% endif %}">{% if p.user %}<a href="{% url 'player' p.user.username %}">{{ p.display_name }}</a>{% else %}{{ p.display_name }} <span class="muted">(guest)</span>{% endif %}</td>
+        <td class="n">{{ p.legs_won }}</td>
+        <td class="n">{{ p.average|default:"–" }}</td>
+        <td class="n">{{ p.darts_thrown }}</td>
+        <td class="n">{{ p.highest_visit }}</td>
+        <td class="n">{{ p.best_checkout|default:"–" }}</td>
+        <td class="n">{{ p.tons }}</td>
+        <td class="n">{{ p.one_eighties }}</td>
+      </tr>
+    {% endfor %}
+    </tbody>
+  </table></div>
+  {% if user.is_staff %}<p class="hint"><a href="{% url 'admin:matches_match_change' match.pk %}">Edit or delete this match</a></p>{% endif %}
+</div>
+{% endblock %}

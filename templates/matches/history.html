@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block title %}History{% endblock %}
+{% block content %}
+<div class="panel">
+  <h2>Match history</h2>
+  {% if page.object_list %}
+  <div class="tbl"><table>
+    <thead><tr><th>Played</th><th>Players</th><th class="n">Legs</th><th>Game</th></tr></thead>
+    <tbody>{% for match in page %}{% include "matches/_match_row.html" %}{% endfor %}</tbody>
+  </table></div>
+  {% if page.has_other_pages %}
+  <div class="row" style="margin-top:14px">
+    {% if page.has_previous %}<a class="btn small" href="?page={{ page.previous_page_number }}">Newer</a>{% endif %}
+    <span class="muted">Page {{ page.number }} of {{ page.paginator.num_pages }}</span>
+    {% if page.has_next %}<a class="btn small" href="?page={{ page.next_page_number }}">Older</a>{% endif %}
+  </div>
+  {% endif %}
+  {% else %}
+  <p class="muted">No matches yet. <a href="{% url 'home' %}">Play the first one.</a></p>
+  {% endif %}
+</div>
+{% endblock %}

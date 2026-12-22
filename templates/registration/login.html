@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}Log in{% endblock %}
+{% block main_class %}page narrow{% endblock %}
+{% block content %}
+<div class="panel">
+  <h2>Log in</h2>
+  <form method="post">{% csrf_token %}
+    {% include "_form.html" %}
+    <input type="hidden" name="next" value="{{ next }}">
+    <div class="row" style="margin-top:20px"><button class="pri" style="flex:1">Log in</button></div>
+  </form>
+  <p class="hint">No account? Ask the admin for an invite link.</p>
+</div>
+{% endblock %}

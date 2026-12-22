@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block title %}{{ player.display }}{% endblock %}
+{% block content %}
+<div class="stack">
+  <div>
+    <h2>{{ player.display }}</h2>
+    {% if player == user %}<p class="hint"><a href="{% url 'password_change' %}">Change password</a></p>{% endif %}
+  </div>
+  <div class="stats">
+    <div class="stat"><b>{{ player.played }}</b><span>matches</span></div>
+    <div class="stat"><b>{{ player.won }}</b><span>won ({{ player.win_rate }}%)</span></div>
+    <div class="stat"><b>{{ player.average|default:"–" }}</b><span>3-dart average</span></div>
+    <div class="stat"><b>{{ player.hi|default:0 }}</b><span>highest visit</span></div>
+    <div class="stat"><b>{{ player.checkout|default:"–" }}</b><span>best checkout</span></div>
+    <div class="stat"><b>{{ player.t180|default:0 }}</b><span>180s</span></div>
+  </div>
+  {% if h2h and h2h.played %}
+  <div class="panel"><h3 style="margin-top:0">You vs {{ player.display }}</h3>
+    <p>{{ h2h.played }} match{{ h2h.played|pluralize:"es" }} together · you won {{ h2h.mine }}, {{ player.display }} won {{ h2h.theirs }}</p></div>
+  {% endif %}
+  <div class="panel">
+    <h3 style="margin-top:0">Recent matches</h3>
+    {% if recent %}
+    <div class="tbl"><table>
+      <thead><tr><th>Played</th><th>Players</th><th class="n">Legs</th><th>Game</th></tr></thead>
+      <tbody>{% for match in recent %}{% include "matches/_match_row.html" %}{% endfor %}</tbody>
+    </table></div>
+    {% else %}<p class="muted">No matches yet.</p>{% endif %}
+  </div>
+</div>
+{% endblock %}

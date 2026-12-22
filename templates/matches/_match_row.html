@@ -1,0 +1,6 @@
+<tr>
+  <td><a href="{{ match.get_absolute_url }}">{{ match.played_at|date:"j M Y, H:i" }}</a></td>
+  <td>{% for p in match.players.all %}{% if not forloop.first %} <span class="muted">vs</span> {% endif %}<span class="{% if p.is_winner %}win{% endif %}">{% if p.user %}<a href="{% url 'player' p.user.username %}">{{ p.display_name }}</a>{% else %}{{ p.display_name }} <span class="muted">(guest)</span>{% endif %}</span>{% endfor %}</td>
+  <td class="n">{{ match.score_line }}</td>
+  <td>{{ match.start_score }}{% if not match.double_out %} straight{% endif %}</td>
+</tr>

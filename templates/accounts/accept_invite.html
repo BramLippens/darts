@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}Join{% endblock %}
+{% block main_class %}page narrow{% endblock %}
+{% block content %}
+<div class="panel">
+  <h2>You're invited</h2>
+  <p>Create your account to record darts matches and see the leaderboard.{% if invite.make_admin %} This account will be an <strong>admin</strong>.{% endif %}</p>
+  <form method="post">{% csrf_token %}
+    {% include "_form.html" %}
+    <div class="row" style="margin-top:20px"><button class="pri" style="flex:1">Create account</button></div>
+  </form>
+  <p class="hint">This link works once and expires {{ invite.expires_at|date:"j M Y, H:i" }}.</p>
+</div>
+{% endblock %}

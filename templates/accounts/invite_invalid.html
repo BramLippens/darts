@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block title %}Invite not valid{% endblock %}
+{% block main_class %}page narrow{% endblock %}
+{% block content %}
+<div class="panel">
+  <h2>This invite can't be used</h2>
+  <p>{% if invite.status == "used" %}It has already been used to create an account.{% elif invite.status == "revoked" %}The admin has cancelled it.{% else %}It has expired.{% endif %}
+  Ask the admin for a new link, or <a href="{% url 'login' %}">log in</a> if you already have an account.</p>
+</div>
+{% endblock %}
